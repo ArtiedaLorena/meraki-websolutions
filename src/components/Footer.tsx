@@ -22,7 +22,7 @@ export function Footer() {
               <span className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-2xl bg-white">
                 <Image
                   src="/brand/logo-mark.png"
-                  alt="Meraki Web Solutions"
+                  alt="Logo de Meraki Web Solutions, estudio de desarrollo web a medida"
                   width={520}
                   height={305}
                   className="h-8 w-auto object-contain"
@@ -37,7 +37,8 @@ export function Footer() {
               </span>
             </a>
             <p className="mt-4 text-sm leading-relaxed text-white/55">
-              Páginas a medida, precio en pesos y trato directo.
+              Desarrollo web a medida, precio en pesos y trato directo. Pensado para que te
+              encuentren en Google y te escriban por WhatsApp.
             </p>
           </div>
 

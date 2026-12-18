@@ -3,7 +3,7 @@ export const site = {
   shortName: "Meraki",
   tagline: "WEB SOLUTIONS",
   description:
-    "Desarrollo web en Bernal, Quilmes y Zona Sur. Páginas a medida para que te encuentren en Google y te escriban por WhatsApp",
+    "Desarrollo web a medida en Bernal, Quilmes y Zona Sur, Buenos Aires. Páginas en pesos, SEO local y WhatsApp para aparecer en Google y recibir consultas",
   locale: "es_AR",
   language: "es-AR",
   url:
@@ -27,6 +27,40 @@ export const site = {
     countryCode: "AR",
     nearby: ["Quilmes", "Berazategui", "Avellaneda", "Lanús", "Lomas de Zamora", "Temperley"],
   },
+} as const;
+
+export const seo = {
+  ogTitle: "Desarrollo web en Bernal, Quilmes y Zona Sur | Meraki Web Solutions",
+  geoPosition: "-34.7102;-58.2804",
+  latitude: -34.7102,
+  longitude: -58.2804,
+  keywords: [
+    "Meraki Web Solutions",
+    "desarrollo web",
+    "diseño web",
+    "páginas web",
+    "landing page",
+    "desarrollo web Buenos Aires",
+    "desarrollo web Zona Sur",
+    "desarrollo web Quilmes",
+    "desarrollo web Bernal",
+    "diseño web Quilmes",
+    "diseño web Bernal",
+    "páginas web Quilmes",
+    "páginas web Bernal",
+    "páginas web Zona Sur",
+    "agencia web Zona Sur",
+    "agencia web Buenos Aires",
+    "páginas web Argentina",
+    "desarrollo web WhatsApp",
+    "sitios web a medida",
+    "páginas web en pesos",
+    "SEO local",
+    "crear página web",
+    "diseño web para negocios",
+    "web con turnos",
+    "landing page Argentina",
+  ],
 } as const;
 
 export const navItems = [
@@ -359,19 +393,29 @@ export const faqs = [
       "Sí. Todos los planes se cotizan y se cobran en pesos argentinos",
   },
   {
-    question: "¿Cuánto tarda?",
+    question: "¿Cuánto tarda hacer una página web?",
     answer:
       "Páginas web en pocos días, no en meses. El plazo lo cerramos cuando vemos el alcance y tu contenido",
   },
   {
     question: "¿La web aparece en Google?",
     answer:
-      "Sale con SEO técnico: títulos, descripciones, datos estructurados, sitemap y velocidad. Google entiende qué hacés y cómo contactarte",
+      "Sí. Sale con SEO técnico: títulos, descripciones, datos estructurados, sitemap y velocidad. Google entiende qué hacés y cómo contactarte",
   },
   {
-    question: "¿Usan plantillas o inteligencia artificial para diseñar?",
+    question: "¿Hacen desarrollo web a medida o usan plantillas?",
     answer:
-      "No. Cada sitio se arma a medida de tu marca. La IA no reemplaza el criterio ni el ojo de quien diseña y habla con vos",
+      "A medida. Cada sitio se arma con tu marca, tus servicios y un camino claro al WhatsApp. No usamos plantillas genéricas ni IA para reemplazar el diseño",
+  },
+  {
+    question: "¿La página funciona bien en el celular?",
+    answer:
+      "Sí. Se diseña mobile first: se lee, se toca y carga bien en el teléfono, que es por donde entra la mayoría",
+  },
+  {
+    question: "¿Cómo empezamos?",
+    answer:
+      "Escribinos por WhatsApp. Coordinamos alcance, te pasamos un plan en pesos y arrancamos sin reuniones eternas",
   },
 ] as const;
 

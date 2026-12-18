@@ -3,7 +3,7 @@ import { Inter, Poppins } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { StickyCta } from "@/components/StickyCta";
-import { site } from "@/lib/site";
+import { seo, site } from "@/lib/site";
 import "./globals.css";
 
 const body = Inter({
@@ -29,44 +29,59 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Desarrollo web en Bernal, Quilmes y Zona Sur | Meraki",
+    default: site.name,
     template: "%s | Meraki Web Solutions",
   },
   description: site.description,
-  keywords: [
-    "desarrollo web Buenos Aires",
-    "desarrollo web Zona Sur",
-    "desarrollo web Quilmes",
-    "desarrollo web Bernal",
-    "diseño web Bernal",
-    "páginas web Quilmes",
-    "agencia web Zona Sur",
-    "Meraki Web Solutions",
-  ],
-  authors: [{ name: site.name, url: site.instagramUrl }],
+  keywords: [...seo.keywords],
+  authors: [{ name: site.name, url: site.url }],
   creator: site.name,
   publisher: site.name,
-  category: "technology",
+  category: "business",
   applicationName: site.name,
+  referrer: "origin-when-cross-origin",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: true,
+  },
   alternates: {
-    canonical: "/",
+    canonical: site.url,
+    languages: {
+      "es-AR": site.url,
+      es: site.url,
+    },
+  },
+  icons: {
+    icon: [{ url: "/brand/icon-512.png", sizes: "512x512", type: "image/png" }],
+    apple: [{ url: "/brand/icon-512.png", sizes: "512x512", type: "image/png" }],
   },
   openGraph: {
     type: "website",
     locale: site.locale,
     url: site.url,
     siteName: site.name,
-    title: "Desarrollo web en Bernal, Quilmes y Zona Sur | Meraki",
+    title: seo.ogTitle,
     description: site.description,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: seo.ogTitle,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Desarrollo web en Bernal, Quilmes y Zona Sur | Meraki",
+    title: seo.ogTitle,
     description: site.description,
+    images: ["/opengraph-image"],
   },
   robots: {
     index: true,
     follow: true,
+    nocache: false,
     googleBot: {
       index: true,
       follow: true,
@@ -75,9 +90,14 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+    : undefined,
   other: {
     "geo.region": "AR-B",
-    "geo.placename": "Bernal, Buenos Aires",
+    "geo.placename": `${site.location.city}, ${site.location.region}`,
+    "geo.position": seo.geoPosition,
+    ICBM: `${seo.latitude}, ${seo.longitude}`,
   },
 };
 
