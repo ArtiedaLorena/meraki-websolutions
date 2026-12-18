@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { navItems, whatsappUrl } from "@/lib/site";
-import { ctaCompact, ctaPrimary, WhatsAppIcon } from "./WhatsAppLink";
+import { ctaPrimary, WhatsAppIcon } from "./WhatsAppLink";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -31,26 +31,26 @@ export function Header() {
           : "border-transparent bg-white/70 backdrop-blur-sm"
       }`}
     >
-      <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between px-4 sm:h-20 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-[4.25rem] max-w-7xl items-center justify-between gap-3 px-4 sm:h-20 sm:px-6 lg:px-8">
         <a
           href="#inicio"
-          className="flex items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-turquoise"
+          className="flex min-w-0 items-center gap-2 rounded-lg sm:gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-turquoise"
         >
           <Image
             src="/brand/logo-mark.png"
-            alt="Meraki Web Solutions"
+            alt="Logo de Meraki Web Solutions, estudio de desarrollo web a medida"
             width={520}
             height={305}
-            className="h-12 w-auto bg-transparent object-contain mix-blend-multiply sm:h-14"
+            className="h-9 w-auto shrink-0 bg-transparent object-contain mix-blend-multiply sm:h-12 lg:h-14"
             style={{ backgroundColor: "transparent" }}
             preload
             unoptimized
           />
-          <span className="leading-tight">
-            <span className="block font-display text-lg font-semibold tracking-tight text-navy sm:text-xl">
+          <span className="min-w-0 leading-tight">
+            <span className="block truncate font-display text-base font-semibold tracking-tight text-navy sm:text-lg lg:text-xl">
               Meraki
             </span>
-            <span className="block text-[0.65rem] font-medium tracking-[0.2em] text-navy/50 uppercase">
+            <span className="hidden truncate text-[0.65rem] font-medium tracking-[0.18em] text-navy/50 uppercase sm:block">
               Web Solutions
             </span>
           </span>
@@ -68,27 +68,20 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <a
-            href={whatsappUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`${ctaCompact} h-11 w-11 sm:hidden`}
-            aria-label="Escribinos por WhatsApp"
-          >
-            <WhatsAppIcon className="h-5 w-5" />
-          </a>
-          <a
-            href={whatsappUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`max-sm:hidden ${ctaPrimary} !h-11 px-6`}
-          >
-            Escribinos
-          </a>
+        <div className="flex shrink-0 items-center gap-2">
+          <div className="hidden lg:block">
+            <a
+              href={whatsappUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${ctaPrimary} !h-11 px-6`}
+            >
+              Escribinos
+            </a>
+          </div>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-navy lg:hidden"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line text-navy sm:h-11 sm:w-11 lg:hidden"
             aria-expanded={open}
             aria-controls="menu-movil"
             onClick={() => setOpen((value) => !value)}
